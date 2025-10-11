@@ -32,3 +32,28 @@ ul{
 nav ul li{
     padding: 10px;
 }
+.container{
+     min-height: 78.3vh; /* takes the area so that nav bottom is last of the webpage */
+}
+.bottom{
+    /* name buttom cause we want the sound bar at bottom */
+    position: sticky;
+    background-color: #000;
+    color: #fffbfb;
+    height: 100px;
+    bottom: 0;
+    display: flex;/*this helps to make all the objects of bottom as single entity*/
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 20px 0;
+}
+#myProgressBar{
+    width: 80vw;
+}
+.icons{
+    margin: 12px 0;
+}
+.icons i {
+    cursor: pointer;
+}
