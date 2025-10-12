@@ -45,6 +45,12 @@ nav ul li{
     /* background-repeat: no-repeat; */
     /* background-size: cover; */
 }
+.songItemsContainer{
+    margin-top: 30px;
+}
+.songPlay i{
+    cursor: pointer;
+}
 .bottom{
     /* name buttom cause we want the sound bar at bottom */
     position: sticky;
@@ -57,6 +63,10 @@ nav ul li{
     align-items: center;
     flex-direction: column;
     margin: 20px 0;
+
+}
+.bottom #myProgressBar{
+    cursor: pointer;
 }
 #myProgressBar{
     width: 80vw;
@@ -90,6 +100,23 @@ nav ul li{
     font-weight: 900;
     padding: 9px;
     border-radius: 12px;
+}
+.gifPart{
+ opacity: 0;
+ transition: 1s ease-in;
+ align-items: center;
+ position: absolute;
+ left: 10vw;   
+}
+.gifPart img{
+    background-color: #f2efef;
+    height: 24px;
+    width: 35px;
+    margin-right: 10px;
+    
+}
+.gifPart span{
+    font-weight: 900;
 }
 .duration{
     font-size: x-large;
