@@ -107,12 +107,14 @@ nav ul li{
  align-items: center;
  position: absolute;
  left: 10vw;   
+ transition: 0.4s ease-in;
 }
 .gifPart img{
     background-color: #f2efef;
     height: 24px;
     width: 35px;
     margin-right: 10px;
+    transition: 0.7s ease-in;
     
 }
 .gifPart span{
