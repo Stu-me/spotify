@@ -6,18 +6,18 @@ let audioElement = new Audio('songs/The_Greatest_Showman_-_Never_Enough_CeeNaija
 let musicTimeBar = document.querySelector('#myProgressBar');
 let masterPlay = document.querySelector('#Play');
 let gif = document.querySelector('.gifPart');
+let miniButton = Array.from(document.querySelectorAll('.miniSongButton'));
 let songItems = Array.from(document.querySelectorAll('.songItems')); // all the div having the class songItems converted to array 
 // Array.from converts the nodelist into array that in return allows the use of foreach and map 
-console.log(songItems);
 
 let songs = [ // collection so that values in not hardcoded everywhere
-    {songName:'A million Dreams', filePath:'songs/The_Greatest_Showman_-_The_Greatest_Show_CeeNaija.com_.mp3',coverPath:'cover/song1.jpeg'},
-    {songName:'Never Enough', filePath:'songs/The_Greatest_Showman_-_Never_Enough_CeeNaija.com_.mp3',coverPath:'cover/never.enough.webp'},
-    {songName:'The other side ', filePath:'songs/The_Greatest_Showman_-_The_Other_Side_CeeNaija.com_.mp3',coverPath:'cover/the other side.webp'},
-    {songName:'Nf-Turn up', filePath:'songs/NF_-_Turn_The_Music_Up_CeeNaija.com_.mp3',coverPath:'cover/turn.the.music.up.webp'},
-    {songName:'Playdate', filePath:'songs/Play Date Lilly Brooks 320 Kbps.mp3',coverPath:'cover/playdate.jpg'},
-    {songName:'Waliian', filePath:'songs/Waalian_x_Peaches_Mashup_WORMONO.m4a',coverPath:'cover/tattya.jpg'},
-    {songName:'A million Dreams', filePath:'songs/The_Greatest_Showman_-_The_Greatest_Show_CeeNaija.com_.mp3',coverPath:'cover/tattya.jpg'},
+    {songName:'A million Dreams', filePath:'songs/1.mp3',coverPath:'cover/song1.jpeg'},
+    {songName:'Never Enough', filePath:'songs/2.mp3',coverPath:'cover/never.enough.webp'},
+    {songName:'The other side ', filePath:'songs/3.mp3',coverPath:'cover/the other side.webp'},
+    {songName:'Nf-Turn up', filePath:'songs/4.mp3',coverPath:'cover/turn.the.music.up.webp'},
+    {songName:'Playdate', filePath:'songs/5.mp3',coverPath:'cover/playdate.jpg'},
+    {songName:'Waliian', filePath:'songs/6.m4a',coverPath:'cover/tattya.jpg'},
+    {songName:'A million Dreams', filePath:'songs/7mp3',coverPath:'cover/tattya.jpg'},
 ]
 songItems.forEach((element,i)=>{
     // here element is like arr[i]
@@ -55,4 +55,28 @@ musicTimeBar.addEventListener('input',()=>{
     // changing the curr time of audio = percantage of where bar is/100 se percantage haat kr ration milega 
     // with respect to duration and then duration se multiply kr seconds mein values mila percentage se !!!
 
+})
+// in minibutton we have things in form of node list so to touch everyone we have to run a loop
+const makeAllPlayButton  = ()=>{
+    Array.from(document.querySelectorAll('.miniSongButton'),(element)=>{
+        element.classList.remove('fa-pause')
+        element.classList.add('fa-circle-play')
+    })
+}
+miniButton.forEach((element)=>{
+    element.addEventListener('click',(e)=>{
+        makeAllPlayButton();
+        const index = parseInt(e.target.id);
+        console.log(e.target);
+        
+        e.target.classList.remove('fa-circle-play')
+        e.target.classList.add('fa-pause')
+        // attaching new audio 
+        audioElement.src =  `songs/${index}.mp3`;
+        audioElement.currentTime = 0;
+        audioElement.play();
+        // makeAllPlay made everyone same so we do pause to change it to fell like its playing
+        masterPlay.classList.remove('fa-circle-play')
+        masterPlay.classList.add('fa-pause')
+    })
 })
