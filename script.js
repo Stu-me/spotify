@@ -2,7 +2,7 @@ console.log('we are here ');
 
 // initializing the variables 
 let songIndex = 0;
-let audioElement = new Audio('songs/The_Greatest_Showman_-_Never_Enough_CeeNaija.com_.mp3');
+let audioElement = new Audio('songs/1.mp3');
 let musicTimeBar = document.querySelector('#myProgressBar');
 let masterPlay = document.querySelector('#Play');
 let gif = document.querySelector('.gifPart');
@@ -38,8 +38,10 @@ masterPlay.addEventListener('click',()=>{
     else{
         // already palying stop it 
         audioElement.pause();
+       
         masterPlay.classList.remove('fa-pause');// empty the previous feature
-        masterPlay.classList.add('fa-circle-play');  // the new feature 
+        masterPlay.classList.add('fa-circle-play');  // the new feature
+         console.log(); 
         gif.style.opacity = 0;
     }
 })
@@ -65,18 +67,33 @@ const makeAllPlayButton  = ()=>{
 }
 miniButton.forEach((element)=>{
     element.addEventListener('click',(e)=>{
-        makeAllPlayButton();
-        const index = parseInt(e.target.id);
-        console.log(e.target);
+        makeAllPlayButton(); // turned to play 
+        songIndex= parseInt(e.target.id);
         
-        e.target.classList.remove('fa-circle-play')
+        e.target.classList.remove('fa-circle-play') // the clicked one got changed
         e.target.classList.add('fa-pause')
+         masterPlay.classList.remove('fa-pause') // the main button also changed both will act same
+        masterPlay.classList.add('fa-circle-play')
         // attaching new audio 
-        audioElement.src =  `songs/${index}.mp3`;
+        audioElement.src =  `songs/${songIndex}.mp3`;
         audioElement.currentTime = 0;
         audioElement.play();
-        // makeAllPlay made everyone same so we do pause to change it to fell like its playing
-        masterPlay.classList.remove('fa-circle-play')
-        masterPlay.classList.add('fa-pause')
+       
     })
+})
+document.querySelector('#previous').addEventListener('click',()=>{
+    console.log('we are inside the previous');
+    
+    if(songIndex<=1) songIndex = 7;
+    else songIndex--;
+
+
+    // attaching new audio 
+    audioElement.src =  `songs/${songIndex}.mp3`;
+    audioElement.currentTime = 0;
+    audioElement.play();
+    // makeAllPlay made everyone same so we do pause to change it to fell like its playing
+    masterPlay.classList.remove('fa-circle-play')
+    masterPlay.classList.add('fa-pause')
+
 })

@@ -1,128 +1,201 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap');
-*{
-     margin: 0;
-    padding: 0; 
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
 }
-body{
-    background-color: #0f2862
-}
-nav{
-    font-family: "Noto Sans", sans-serif;   
-}
-ul{
-    display:flex; /*makes it horizontal*/
-    list-style: none;
-    background: #000;
-    height: 50px;
-    color: #fffbfb;
-    align-items: center;
-}
-.brand img{
-    align-items: center;
-    width: 48px; 
-    padding-right:0.8rem ;
-}
-.brand{
-    display: flex;
-    align-items: center;
-    font-weight: 700;
-    font-size: larger;
-}
-nav ul li{
-    padding: 10px;
-}
-.container{
-    min-height: 68vh; /* takes the area so that nav bottom is last of the webpage */
-    background-color: #269a41b2;
-    font-family: "Roboto", sans-serif;
-    margin: 20px auto;
-    width: 70%;
-    padding: 20px;
-    border-radius:14px;
-    background-image:url(final.spotify.avif);
-    color: hsla(163, 86%, 61%, 0.633);
-    /* background-repeat: no-repeat; */
-    /* background-size: cover; */
-}
-.songItemsContainer{
-    margin-top: 30px;
-}
-.songPlay i{
-    cursor: pointer;
-}
-.bottom{
-    /* name buttom cause we want the sound bar at bottom */
-    position: sticky;
-    background-color: #000;
-    color: #fffbfb;
-    height: 100px;
-    bottom: 0;
-    display: flex;/*this helps to make all the objects of bottom as single entity*/
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    margin: 20px 0;
 
+:root{
+  --bg:linear-gradient(to right,red,green,yellow);
 }
-.bottom #myProgressBar{
-    cursor: pointer;
+body {
+  /* background-color:RGB(235, 235, 235); */
+  background: linear-gradient(180deg, RGB(42, 42, 42), RGB(164, 164, 164));
 }
-#myProgressBar{
-    width: 80vw;
+nav {
+  font-family: "Noto Sans", sans-serif;
 }
-.icons{
-    margin: 12px 0;
+ul {
+  display: flex; /*makes it horizontal*/
+  list-style: none;
+  background: #000;
+  height: 50px;
+  color: #fffbfb;
+  align-items: center;
+}
+.brand img {
+  align-items: center;
+  width: 48px;
+  padding-right: 0.8rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: larger;
+}
+nav ul li {
+  padding: 10px;
+}
+.container {
+  min-height: 68vh; /* takes the area so that nav bottom is last of the webpage */
+  background-color: #269a41b2;
+  font-family: "Roboto", sans-serif;
+  margin: 20px auto;
+  width: 70%;
+  padding: 20px;
+  border-radius: 14px;
+  background-image: url(final.spotify.avif);
+  color: hsla(163, 86%, 61%, 0.633);
+  /* background-repeat: no-repeat; */
+  /* background-size: cover; */
+}
+.songItemsContainer {
+  margin-top: 30px;
+}
+.songPlay i {
+  cursor: pointer;
+  filter: drop-shadow(2px 2px 4px rgb(17, 73, 184));
+  /* background-image: linear-gradient(to right,rgb(59, 165, 42),rgb(23, 60, 44),rgb(15, 168, 168)); */
+  /* background-image:linear-gradient(to right,rgba(12, 136, 72, 0.437),rgba(255, 0, 0, 0.525)); */
+
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin-right: 5px;
+  color: white;
+}
+.songPlay {
+  display: flex;
+  align-items: center;
+}
+.songPlay .duration {
+  font-size: 15px;
+}
+.bottom {
+  /* name buttom cause we want the sound bar at bottom */
+  position: sticky;
+  /* background-color: #000; */
+  background: rgba(0, 0, 0, 0.714);
+  color: #fffbfb;
+  height: 100px;
+  bottom: 0;
+  display: flex; /*this helps to make all the objects of bottom as single entity*/
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  margin: auto;
+  width: 90%;
+  /* margin: 20px 0; */
+  z-index: 100;
+  border-radius: 10px;
+}
+.bottom #myProgressBar {
+  cursor: pointer;
+}
+#myProgressBar {
+  width: 80vw;
+}
+.icons {
+  margin: 12px 0;
 }
 .icons i {
-    cursor: pointer;
+  cursor: pointer;
 }
-.songItems{
-    margin-top: 15px;
-    display: flex;
-    background-color: #12343b;
-    height: 40px;
-    width: 40%;
-    border: 2px solid #dccf14;
-    border-radius: 20px;
-    justify-content: space-between;
-    align-items: center;
+.songItems {
+  margin-top: 15px;
+  display: flex;
+  background-color: #12343b;
+  height: 40px;
+  width: 40%;
+  border: 2px solid #dccf14;
+  border-radius: 20px;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.5s all;
 }
-.songItems img{
-    width: 35px;
-    height: 35px;
-    border-radius: 23px;
-    margin-right: 12px;
+.songItems img {
+  width: 35px;
+  height: 35px;
+  border-radius: 23px;
+  margin-right: 12px;
+  filter: drop-shadow(1px 2px 3px rgb(194, 200, 195));
+  border: 1px solid white;
 }
-.songName{
-    background-color:  #12343b;
-    color: #cded81;
-    font-weight: 900;
-    padding: 9px;
-    border-radius: 12px;
+.songName {
+  /* background-color:  #12343b; */
+  /* color: #cded81;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 9px;
+  border-radius: 12px;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center; */
+  font-family: monospace;
+  display: flex;
+  color: aliceblue;
+  font-weight: bolder;
+  font-size: 15px;
 }
-.gifPart{
- opacity: 0;
- transition: 1s ease-in;
- align-items: center;
- position: absolute;
- left: 10vw;   
- transition: 0.4s ease-in;
+.gifPart {
+  opacity: 0;
+  transition: 1s ease-in;
+  align-items: center;
+  position: absolute;
+  left: 10vw;
+  transition: 0.4s ease-in;
 }
-.gifPart img{
-    background-color: #f2efef;
-    height: 24px;
-    width: 35px;
-    margin-right: 10px;
-    transition: 0.7s ease-in;
-    
+.gifPart img {
+  background-color: #f2efef;
+  height: 24px;
+  width: 35px;
+  margin-right: 10px;
+  transition: 0.7s ease-in;
+  /*filter: drop-shadow(1px 1px 2px rgb(11, 208, 57));
+  width: 100%;
+  position: absolute;
+  bottom: -100px;
+  z-index: 0; */
+  /* filter: blur(3px); */
 }
-.gifPart span{
-    font-weight: 900;
+.gifPart span {
+  font-weight: 900;
 }
-.duration{
-    font-size: x-large;
-    font-weight: 600;
-    margin-right:12px ;
-    align-items: center;
+.duration {
+  font-size: x-large;
+  font-weight: 600;
+  margin-right: 12px;
+  align-items: center;
+}
+.containerD {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 3px;
+}
+
+.minBtnD {
+  font-size: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 1000px) {
+  /* CSS rules apply when viewport width is 768px or wider */
+
+  .songItems {
+    width: 80%;
+  }
+}
+
+@media (max-width: 500px) {
+  /* CSS rules apply when viewport width is 768px or wider */
+
+  .songItems {
+    width: 100%;
+  }
 }
